@@ -1,0 +1,48 @@
+/* Shared: reset, focus, the prototype bar (not part of the design), regos lists and the print sheet. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 500 16px/1.4 Montserrat, "Avenir Next", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { line-height: 1.15; }
+ol, ul { list-style: none; }
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; min-height: 48px; min-width: 48px; cursor: pointer; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--focus, #324AA1); outline-offset: 2px; }
+.sessions, .views, .rounds { display: flex; gap: 8px; }
+.sessions button, .views button, .rounds button { flex: 1; }
+.logo { display: block; width: 88px; height: 88px; margin: 6px 0; flex: none; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .15s, color .15s; } }
+
+.proto { --focus: #324AA1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 16px; background: #fff; color: #111; border-bottom: 3px dashed #777; }
+.proto a { color: #324AA1; font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }
+.proto label[hidden] { display: none; }
+.proto label { display: flex; gap: 8px; align-items: center; }
+.proto select { min-height: 48px; padding: 0 8px; border: 1px solid #666; border-radius: 6px; background: #fff; max-width: 210px; }
+.embed .proto { display: none; }
+
+.regos .total { font-weight: 700; margin-bottom: 8px; }
+.me { white-space: nowrap; }
+.group h3 { font-size: 18px; margin: 16px 0 4px; }
+.group ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 16px; }
+.group li { padding: 6px 0; }
+.group em { font-style: normal; font-weight: 700; }
+
+#print { display: none; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff !important; color: #000 !important; display: block !important; }
+  .proto, #app { display: none !important; }
+  #print { display: block; }
+  .sheet { break-after: page; font-size: 11.5pt; }
+  .sheet:last-child { break-after: auto; }
+  .sheet header { display: flex; align-items: center; gap: 8mm; margin-bottom: 5mm; }
+  .sheet header img { width: 26mm; height: 26mm; }
+  .sheet h2 { font-size: 26pt; }
+  .sheet table { width: calc(100% - 3pt); margin: 0 1.5pt; border-collapse: collapse; table-layout: fixed; }
+  .sheet th, .sheet td { border: 1pt solid #000; padding: 2.5mm; text-align: left; vertical-align: top; }
+  .sheet th:first-child { width: 17mm; }
+  .sheet tbody th { font-size: 18pt; }
+  .sheet tbody tr:last-child th { font-size: 11.5pt; }
+  .sheet i { display: block; font-style: normal; font-size: 9pt; }
+  .sheet li::before { content: counter(list-item) ". "; }
+  .sheet .me { outline: 1.5pt solid #000; padding: 0 1mm; font-weight: 800; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

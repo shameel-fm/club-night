@@ -1,0 +1,20 @@
+{
+  "name": "club-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:network": "docker network inspect club-night-local >/dev/null 2>&1 || docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 club-night-local",
+    "db:start": "(colima status 2>/dev/null || colima start --cpu 2 --memory 3 --disk 20) && npm run db:network && supabase db start --network-id club-night-local",
+    "db:reset": "npm run db:network && supabase db reset --network-id club-night-local",
+    "test": "vitest run",
+    "draw:report": "node scripts/simulate-season.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "supabase": "^3.8.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

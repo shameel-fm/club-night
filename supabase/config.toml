@@ -1,0 +1,17 @@
+# Only Postgres runs locally: `supabase db start` starts no other service.
+project_id = "club-night"
+
+[db]
+port = 54322
+major_version = 17
+
+# Keep auth on: its migrations give auth.email() the version that reads request.jwt.claims.
+[auth]
+enabled = true
+
+# Off so that no extra images are pulled to set up their schemas.
+[realtime]
+enabled = false
+
+[storage]
+enabled = false

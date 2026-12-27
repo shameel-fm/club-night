@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big number: Club Night</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Big number: dark, one answer first, then your evening, then the draw. */
+:root { color-scheme: dark; --on-sky: #06141b; --line: #8b939e; --rule: #2b3139; --bg: #0d0f12; --card: #1b1f25; --ink: #fff; --dim: #c5cbd3; --green: #338E50; --blue: #324AA1; --sky: #47C8EE; --focus: var(--sky); }
+body { background: var(--bg); color: var(--ink); }
+::selection { background: var(--sky); color: var(--on-sky); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+.top .logo { background: #fff; border-radius: 50%; padding: 3px; }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.top .logo { width: 48px; height: 48px; margin: 0; }
+.top h1 { min-width: 0; overflow-wrap: anywhere; }
+.top h1 { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--dim); }
+.top h1::first-line { font-size: 20px; font-weight: 600; color: var(--ink); }
+.hero { background: var(--sky); color: var(--on-sky); margin: 0 -16px; padding: 16px; } /* edge to edge on phones */
+.hero .when { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.hero .game { display: flex; align-items: center; gap: 0 20px; margin-top: 2px; }
+.hero .game > div { flex: 1 1 0; min-width: 0; padding-top: 24px; }
+.hero .big { font-weight: 600; }
+.hero .big span { display: block; text-align: center; font-size: 20px; line-height: 1.2; }
+.hero .big b { display: block; font-size: 184px; font-weight: 700; line-height: .78; letter-spacing: -.05em; margin: 8px 0 0 -.05em; }
+.hero .big.words { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; }
+.hero .with { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+.hero .vs { font-size: 20px; line-height: 1.25; margin-top: 8px; }
+.night { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 16px; }
+.night li { border: 2px solid transparent; border-radius: 10px; padding: 4px 2px; text-align: center; }
+.night li span { display: block; }
+.night li b { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; }
+.night li.sit { border: 2px dashed var(--on-sky); }
+.night li.now { background: var(--on-sky); border-color: var(--on-sky); color: #fff; }
+.night li.sit.now { border-color: #fff; outline: 3px solid var(--on-sky); }
+.board { margin-top: 12px; min-width: 0; }
+.board > * + * { margin-top: 8px; }
+.sessions button { border-radius: 14px; background: var(--card); padding: 2px 4px 4px; border-top: 6px solid var(--c); display: flex; flex-direction: column; align-items: center; }
+.sessions strong { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.s7 { --c: var(--green); --on: #000; } .s8 { --c: var(--blue); --on: #fff; } .s9 { --c: var(--line); --on: #000; } /* grey while 9pm is off, sky when it's on */
+.sessions button[aria-pressed="true"] { background: var(--c); color: var(--on); }
+.views { gap: 4px; }
+.views button { color: var(--dim); border-bottom: 3px solid var(--rule); }
+.views button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.rounds button[aria-pressed="true"] { background: #fff; color: #000; }
+.rounds button { border-radius: 999px; background: var(--card); font-weight: 600; }
+.courts { display: grid; margin: 4px 0 16px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.court { display: grid; grid-template-columns: 56px 1fr; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); } /* taste-skill-ignore: row lines in a list */
+.court h3 { font-size: 40px; font-weight: 700; line-height: 1; }
+.court p { font-size: 20px; line-height: 1.3; }
+.court .v { font-size: 16px; color: var(--dim); }
+.court.mine { background: var(--sky); color: var(--on-sky); margin: 0 -16px; padding: 10px 16px; border: 0; }
+.court.mine .v { color: var(--on-sky); }
+.me { font-weight: 700; }
+.group .me { background: var(--sky); color: var(--on-sky); border-radius: 6px; padding: 2px 4px; }
+.subs, .note, .group, .mine li { background: var(--card); border-radius: 16px; padding: 16px; }
+.subs h3, .note h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.subs ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.subs li { display: flex; gap: 8px; align-items: center; }
+.subs li b:first-child { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #000; }
+.subs li.mine-sub { background: var(--sky); color: var(--on-sky); border-radius: 999px; }
+ol.mine { display: grid; gap: 10px; }
+.mine li { display: grid; grid-template-columns: 72px 1fr; align-items: center; }
+.mine .t { font-size: 20px; font-weight: 600; }
+.mine li.sit { background: none; border: 2px dashed var(--line); }
+.group { margin-top: 12px; }
+/* Signup sheet: 7pm and 8pm side by side. When 9pm is on it gets a third column. */
+.signup .top { margin-bottom: 8px; gap: 12px; }
+.signup .hero { position: static; }
+.signup .hero h2 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+.signup .hero p { margin-top: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+/* subgrid keeps the two lists starting level, whatever the notes above them say */
+.col { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.nine { grid-column: 1 / -1; background: var(--card); border-radius: 12px; padding: 12px 16px; margin-top: 12px; text-align: center; }
+.col > header { background: var(--c); color: var(--on); border-radius: 14px 14px 0 0; padding: 10px 4px 8px; text-align: center; }
+.col h2 { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-bottom: 4px; }
+.act { background: var(--card); border-radius: 0 0 14px 14px; padding: 8px; display: grid; align-self: start; gap: 6px; text-align: center; }
+.act > :first-child { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-weight: 600; line-height: 1.2; padding: 4px 2px; }
+.join { width: 100%; background: #fff; color: #000; font-size: 20px; font-weight: 600; border-radius: 10px; }
+/* a status is plain text, so it can't be mistaken for a button */
+.state:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+.state { font-size: 20px; }
+.state.in { color: var(--sky); }
+.state svg { width: 20px; height: 20px; margin-right: 6px; flex: none; }
+.act .note-line { font-weight: 500; }
+.act .problem { font-weight: 600; padding: 2px 4px; }
+.ask p { font-weight: 600; margin: 4px 0 8px; }
+.ask button + button { margin-top: 6px; }
+.join[aria-disabled="true"] { background: var(--line); cursor: progress; }
+.cancel { width: 100%; border: 2px solid var(--line); border-radius: 10px; font-weight: 600; }
+.col h3 { font-size: 16px; text-align: center; font-weight: 600; color: var(--dim); margin: 14px 0 2px; }
+.col ol { font-size: 20px; text-align: center; }
+.col li { position: relative; padding: 5px 26px; }
+.col li::before { content: counter(list-item); position: absolute; left: 0; top: 8px; width: 22px; text-align: right; font-size: 16px; color: var(--dim); }
+@media (max-width: 359px) { .col ol { font-size: 18px; } .col li { padding: 5px 20px; } .col li::before { left: -4px; top: 6px; } }
+.col em { font-style: normal; font-weight: 500; font-size: 16px; color: var(--dim); }
+.col li.you span { background: var(--sky); color: var(--on-sky); font-weight: 700; border-radius: 6px; padding: 2px 4px; white-space: nowrap; }
+.col h3.multi { background: var(--card); color: var(--ink); border-radius: 12px; padding: 12px 8px; margin: 12px 0 6px; }
+.waiting { border-top: 2px solid var(--line); margin-top: 14px; }
+.waiting h3 { color: var(--ink); }
+.empty { color: var(--dim); margin-top: 14px; text-align: center; }
+
+@media (min-width: 960px) {
+  .signup { max-width: 932px; }
+  .cols { column-gap: 16px; }
+  .hero, .signup .hero { margin: 0; border-radius: 20px; }
+  .hero .big b { font-size: 208px; }
+  .courts { column-gap: 32px; }
+  .court.mine { margin: 0; padding: 10px 12px; border-radius: 12px; }
+  .col h3 { font-size: 18px; }
+  .col ol { font-size: 24px; }
+  .col li::before { font-size: 20px; width: 28px; top: 8px; }
+  .layout { display: grid; grid-template-columns: 440px 1fr; gap: 32px; align-items: start; }
+  .hero { position: sticky; top: 16px; }
+  .board { margin-top: 0; }
+  .sessions button { flex-direction: row; justify-content: center; align-items: center; gap: 12px; }
+}
+/* What people get when they zoom a phone to about double size. */
+@media (max-width: 299px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .rounds, .sessions, .views { flex-wrap: wrap; }
+  .night { grid-template-columns: repeat(2, 1fr); }
+  .hero .game { flex-wrap: wrap; }
+  .hero .game > div { flex-basis: 100%; padding-top: 12px; }
+  .hero .big.words { font-size: 32px; }
+  .sessions button, .views button, .rounds button { flex: 1 1 72px; min-width: 0; }
+  .layout, .board, .board > *, .courts > *, .mine li > * { min-width: 0; overflow-wrap: anywhere; }
+  .mine li { grid-template-columns: minmax(0, 1fr); }
+  .court { grid-template-columns: 40px minmax(0, 1fr); }
+  .group ol, .subs ol { grid-template-columns: minmax(0, 1fr); }
+  .court .new, .court .me { white-space: normal; }
+  .top h1 { font-size: 16px; overflow-wrap: normal; }
+  .top { gap: 8px; }
+  .top .logo { width: 40px; height: 40px; }
+}
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: #fff; color: #000; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; }
+.notice h2 { font-size: 20px; font-weight: 600; }
+.notice div { flex: 1 1 220px; }
+.notice button { background: #000; color: #fff; border-radius: 10px; padding: 0 16px; font-weight: 700; --focus: var(--blue); }
+.new { background: #fff; color: #000; border-radius: 6px; padding: 0 6px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="print"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="signup.js"></script>
+<script>
+window.PROTO_STATES = [['notopen', 'Booking not open yet'], ['open', 'Open, not joined'], ['joined7', 'Joined 7pm'], ['joinedboth', 'Joined 7pm and 8pm'],
+  ['full', '8pm full, you waitlisted'], ['joinfail', 'Join doesn’t save'], ['closed', 'Closed, waiting for draw'], ['ready', 'Draw ready'],
+  ['changed', 'Draw changed'], ['offline', 'No internet'], ['off', 'Called off']];
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+function satOut(r) { return `<strong>Sub ${r.sub}</strong><br>You’re a sub this round`; }
+
+const span = s => `${s.times[0]} to ${+s.times[0].split(':')[0] + 1}:00`;
+function action(s) {
+  const me = standing(s.id), id = s.id, bookable = S.state !== 'closed' && S.state !== 'notopen';
+  if (S.asking === id) return `<div class="act ask" role="group" aria-labelledby="ask-${id}"><p id="ask-${id}">${me.kind === 'wait' ? `Leave the ${s.name} waitlist?` : `Give up your ${s.name} place?`}</p>
+    <div><button type="button" class="join" data-keep="${id}" data-k="keep-${id}">Keep it</button><button type="button" class="cancel" data-cancel="${id}" data-k="sure-${id}">Yes, cancel</button></div></div>`;
+  if (S.busy === id) return `<div class="act"><button type="button" class="join" aria-disabled="true" data-k="join-${id}">Joining…</button></div>`;
+  const waits = !me && bookable && joinWaits(id);
+  const first = me ? `<p class="state ${me.kind}" tabindex="-1" data-k="status-${id}"><span class="sr">${s.name}: </span>${me.kind === 'in' ? TICK : ''}${me.word}</p>`
+    : bookable ? `<button type="button" class="join" data-book="${id}" data-k="join-${id}" aria-label="${waits ? 'Join waitlist' : 'Join'} ${s.name}">${waits ? 'Join waitlist' : 'Join'}</button>`
+    : `<p class="state">${S.state === 'closed' ? 'Closed' : 'Opens Tue 9pm'}</p>`;
+  const second = me && bookable ? `<button type="button" class="cancel" data-ask="${id}" data-k="cancel-${id}" aria-label="Cancel ${s.name}">Cancel</button>` : '';
+  const problem = S.failed === id ? '<p class="problem">That didn’t save. Try again.</p>' : '';
+  return `<div class="act">${first}${second}${me ? `<p class="note-line">${me.note}</p>` : ''}${problem}</div>`;
+}
+function names(id) {
+  const r = roster(id);
+  const li = (n, guest) => `<li${n === ME ? ' class="you"' : ''}><span>${n}${n === ME ? '<span class="sr"> (you)</span>' : ''}</span>${guest ? ' <em>guest</em>' : ''}</li>`;
+  const inn = [...r.joined.map(n => li(n)), ...r.guests.map(n => li(n, true))];
+  const group = (title, items, start, cls = '') => items.length ? `<h3 class="${cls}">${title} (${items.length})</h3><ol start="${start}">${items.join('')}</ol>` : '';
+  if (!r.count) return '<p class="empty">No names yet</p>';
+  const waiting = group('Waitlist', r.waitlist.map(n => li(n)), 1);
+  return group('Joined', inn, 1) + group('Multi-session Waitlist', r.multi.map(n => li(n)), inn.length + 1, 'multi') + (waiting && `<div class="waiting">${waiting}</div>`);
+}
+function signupPage() {
+  const [title, text] = headline();
+  return `<main class="wrap signup">
+    <header class="top"><img class="logo" src="logo.svg" alt=""><h1>Club Night<br>${D.night}</h1></header>
+    <section class="hero" aria-label="Your booking"><h2>${title}</h2><p>${text}</p></section>
+    <div class="cols">
+    ${D.sessions.filter(s => !s.off).map(s => `<section class="col s${s.id}" aria-label="${s.name}"><header><h2>${s.name}</h2><p>${span(s)}</p><p>${roster(s.id).count} of ${D.capacity}</p></header>${action(s)}<div>${names(s.id)}</div></section>`).join('')}
+    <aside class="nine"><strong>9pm: Stay on and play.</strong> Courts are open until 10pm.</aside>
+    </div></main>`;
+}
+const say = text => { document.getElementById('live').textContent = text; };
+const focusOn = k => document.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+function keep(id) { S.asking = null; draw(); focusOn(`cancel-${id}`); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-book], [data-ask], [data-keep], [data-cancel], [data-retry]');
+  if (!b || S.busy) return;
+  const { book: join, ask, keep: stay, cancel: leave } = b.dataset;
+  if (join) {
+    S.busy = join; S.failed = S.asking = null;
+    say(`Joining ${sess(join).name}`); draw();
+    const from = S.preset;
+    setTimeout(() => {                               // stands in for the trip to the server
+      if (S.preset !== from || S.busy !== join) return;
+      S.busy = null;
+      if (S.failNext) { S.failNext = false; S.failed = join; say('That didn’t save. Try again.'); draw(); return focusOn(`join-${join}`); }
+      say(book(join)); draw(); focusOn(`status-${join}`);
+    }, 700);
+  } else if (ask) { S.asking = ask; draw(); focusOn(`keep-${ask}`); }
+  else if (stay) keep(stay);
+  else if (leave) { S.asking = null; say(cancel(leave)); draw(); focusOn(`join-${leave}`); }
+  else if ('retry' in b.dataset) { say('Still no internet.'); b.textContent = 'Still no internet'; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.asking) keep(S.asking); });
+// The prototype switch must not keep naming a situation the taps have changed.
+function syncSwitch() {
+  const pick = document.getElementById('p-state');
+  if (!pick) return;
+  const tapped = S.state !== 'ready' && String(mine) !== String(PRESET[S.state]);
+  pick.querySelector('[value="tapped"]')?.remove();
+  if (tapped) pick.add(new Option('As you tapped', 'tapped'));
+  pick.value = tapped ? 'tapped' : S.preset;
+  document.getElementById('p-time').parentElement.hidden = S.state !== 'ready' || S.notice === 'off';
+}
+function hero() {
+  const n = nextUp();
+  const strip = `<ol class="night" aria-label="Your 7pm session">${n.mine.map(r =>
+    `<li class="${r.i === n.i ? 'now' : ''}${r.sub ? ' sit' : ''}"${r.i === n.i ? ' aria-current="time"' : ''}><span>${r.time}</span><span>${r.sub ? 'Sub' : 'Court'}</span><b>${r.sub || r.court}</b></li>`).join('')}</ol>`;
+  if (n.done) return `<p class="when">Your 7pm games</p><h2 class="big words">All played</h2><p class="vs">Thanks for coming.</p>${strip}`;
+  if (n.sub) return `<p class="when">You’re a sub, ${n.time}</p><div class="game"><h2 class="big"><span>Sub</span> <b>${n.sub}</b></h2>${
+    n.then ? `<div><p class="with">Then ${n.then.time}</p><p class="vs">Court ${n.then.court} with ${n.then.partner}</p></div>` : ''}</div>${strip}`;
+  return `<p class="when">Your next game, ${n.time}</p><div class="game"><h2 class="big"><span>Court</span> <b>${n.court}</b></h2>
+    <div><p class="with">with ${n.partner}</p><p class="vs">against ${team(n.against)}</p></div></div>${strip}`;
+}
+const changed = (id, i, court) => id === '7' && changes.find(c => c.i === i && c.court === court);
+function noticeHTML() {
+  if (S.notice === 'offline') return `<section class="notice" aria-label="No internet"><div><h2>No internet</h2><p>Showing the draw from 7:02pm.</p></div><button type="button" data-retry data-k="retry">Try again</button></section>`;
+  if (S.notice === 'changed') return `<section class="notice" aria-label="Draw changed"><div><h2>Draw changed at 7:05pm</h2><p>${DROPPED} is out. ${changes.map(c => `${c.name} plays ${sess('7').times[c.i]} on court ${c.court}.`).join(' ')}</p></div></section>`;
+  return '';
+}
+function offPage() {
+  return `<main class="wrap signup"><header class="top"><img class="logo" src="logo.svg" alt=""><h1>Club Night<br>${D.night}</h1></header>
+    <section class="hero" aria-label="Tonight"><h2 class="big words">Tonight is off</h2><p class="vs">The courts are too wet to play.</p></section>
+    <aside class="nine"><strong>Nothing to do.</strong> Everyone booked has been emailed.</aside></main>`;
+}
+function drawHTML(id) {
+  if (sess(id).off) return offCard(id);
+  if (!drawn(id)) return waitCard();
+  const i = roundOf(id), r = sess(id).rounds[i];
+  return `${roundBtns(id)}<div class="courts">${r.courts.map((c, n) =>
+    `<article class="court${c.flat().includes(ME) ? ' mine' : ''}"><h3><span class="sr">Court </span>${n + 1}</h3><div><p>${team(c[0])}</p><p class="v">against</p><p>${team(c[1])}</p>${
+      changed(id, i, n + 1) ? `<p><span class="new">${changed(id, i, n + 1).name} is new</span></p>` : ''}</div></article>`).join('')}</div>
+    <section class="subs"><h3>Substitutes</h3><ol>${r.subs.map((p, n) => `<li class="${p === ME ? 'mine-sub' : ''}"><b>${n + 1}</b> ${you(p)}</li>`).join('')}</ol></section>`;
+}
+function page() {
+  syncSwitch();
+  if (S.state !== 'ready') { document.getElementById('app').innerHTML = signupPage(); return; }
+  if (S.notice === 'off') { document.getElementById('app').innerHTML = offPage(); return; }
+  const id = S.session, view = { draw: drawHTML, me: meHTML, regos: regosHTML }[S.view];
+  document.getElementById('app').innerHTML = `<main class="wrap">
+    <header class="top"><img class="logo" src="logo.svg" alt=""><h1>Club Night<br>${D.night}</h1></header>${noticeHTML()}
+    <div class="layout"><section class="hero" aria-label="Your next game">${hero()}</section>
+    <div class="board">${sessionBtns()}${viewBtns()}<div>${view(id)}</div></div></div></main>`;
+}
+</script>
+</body>
+</html>
